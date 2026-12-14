@@ -48,6 +48,37 @@ SQLite conforme o caso, testes automatizados e CI no GitHub Actions.
 Também modernizo sistemas antigos. Já migrei um sistema de Delphi para JavaScript e depois para Go e Rust, aos poucos,
 sem parar a regra de negócio que a empresa usava havia anos.
 
+## O que está rodando hoje
+
+Só no servidor principal do home lab são 31 containers, 22 serviços contínuos e 104 rotinas agendadas, fora o que
+roda na VPS e nas VMs da nuvem. Tudo isso fui eu que montei e mantenho.
+
+Plataformas que hospedo em vez de pagar assinatura: Postiz (agendador de posts de todos os clientes, com Temporal por
+trás), n8n, Evolution API e WAHA para WhatsApp, Umami para analytics dos sites, um "ManyChat" próprio, o quadro de
+produção da agência (feito por mim, no lugar do Trello), app de finanças e painéis de status.
+
+Vendas e prospecção: o vendedor autônomo, dividido em onze etapas que rodam sozinhas (captar, investigar, preparar o
+site, abordar, conversar, ouvir, olhar o Instagram do lead, contrato, pós-venda, relatório e um laboratório semanal que
+revisa o que funcionou). Também um captador de leads e um radar que procura clientes no exterior para edição de vídeo e
+responde por e-mail.
+
+Operação da agência: um agente que monta a agenda semanal de artes de cada cliente, um pauteiro com um pesquisador
+semanal de concorrentes e assuntos em alta, entrega automática no quadro de produção, legendas automáticas nos posts
+agendados, vigia da fila de publicação, cobrança automática de prazos da equipe com placar, alerta de saldo de anúncio
+acabando, de token da Meta vencendo e de domínio perto de expirar, e o monitor de tráfego pago.
+
+Atendimento: a fila única de mensagens, o monitor do número de cobranças, lembrete de consulta na véspera para clínica,
+avisos automáticos para uma igreja, boletim diário para cliente, robô de estoque num grupo de WhatsApp de uma loja, um bot
+de triagem, um bot de atendimento para consultório de psicologia, resumo diário das conversas de WhatsApp e rastreio de
+encomendas.
+
+Infraestrutura: backup automático do WhatsApp, do agendador, do CRM, da VPS e do servidor, indo para fora da máquina;
+caixa-preta e vigia do servidor; troca automática de internet quando o cabo cai; alerta de bateria; espelho dos sites na
+nuvem; e um mapa da infraestrutura que se atualiza sozinho.
+
+Pessoal: o Faro, um agente de espanhol com repetição espaçada, um agente que procura vaga no exterior e outro que
+cataloga tudo que eu salvo no Instagram.
+
 ## Vendas
 
 O projeto de que mais gosto é um vendedor autônomo. Comecei porque prospectar clientes para sites estava ocupando o
