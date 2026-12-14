@@ -115,6 +115,15 @@ Quando o fabricante não entrega, eu faço.
 - **Aparelhos Bluetooth por dentro**: no momento estou destrinchando um intercomunicador de moto (chip, firmware e
   canal de configuração) pra fazer ele fazer o que o app oficial não faz.
 
+## Jogos multiplayer
+
+Montei um [servidor autoritativo em Godot 4](https://github.com/Dozsantoz/godot-mmo-aoi) pra responder uma pergunta
+que todo jogo online enfrenta: o que acontece quando 300 jogadores param na mesma praça? Liguei uma otimização de cada
+vez, na mesma cena, com 300 clientes simulados, e medi tudo. A versão ingênua (JSON, uma mensagem por jogador) mal
+passava de 2 ticks por segundo. Com lote, protocolo binário, área de interesse, frequência por distância, delta e um
+canal por célula do mapa, o servidor segura 20 ticks por segundo mandando 117 vezes menos dados pra cada jogador.
+No meio do caminho a área de interesse calculada por cliente virou o novo gargalo, e foi o próprio teste que mostrou.
+
 ## Engenharia reversa e segurança
 
 Gosto de entender como as coisas funcionam por dentro, principalmente quando não tem documentação nenhuma.
@@ -186,6 +195,7 @@ pegou no primeiro dia.
 
 ## Projetos abertos
 
+- [**godot-mmo-aoi**](https://github.com/Dozsantoz/godot-mmo-aoi): 300 jogadores na mesma praça em Godot 4, com teste de carga e cada otimização de rede medida separada. 117× menos banda por jogador mantendo 20 ticks/s.
 - [**sm768-linux**](https://github.com/Dozsantoz/sm768-linux): adaptador USB→HDMI liso no Linux, com engenharia reversa do driver fechado do fabricante.
 - [**gravar-reuniao**](https://github.com/Dozsantoz/gravar-reuniao): um botão grava tela, microfone e o som do computador, até em monitor por adaptador USB.
 - [**rtl8821ce-fix**](https://github.com/Dozsantoz/rtl8821ce-fix): Wi-Fi Realtek lento e instável no Linux, diagnóstico e dois patches de driver.
