@@ -24,6 +24,8 @@ eu entrego. Uso o modelo certo pra cada tarefa, com o custo na ponta do lápis.
 - **Agentes de código:** Claude Code é minha ferramenta principal, junto com Codex, Gemini (Antigravity), OpenCode e
   DeepSeek. Oriento vários agentes em paralelo, com um verificador cético revisando o trabalho dos outros antes de
   qualquer coisa ir pra produção.
+- **Agentes autônomos:** Hermes Agent rodando no meu servidor como assistente pelo Telegram (com memória, tarefas
+  agendadas e acesso às ferramentas), além de OpenBot e Grok.
 - **Modelos por API:** Anthropic (Opus, Sonnet, Haiku), OpenAI, Gemini/Vertex e Cloudflare Workers AI. Faço roteamento
   por custo (o barato faz o volume, o caro decide), cache de prompt e um painel que mostra o gasto de cada serviço.
 - **Voz, imagem e vídeo:** Whisper large-v3 em GPU, voz clonada (ElevenLabs, Fish Audio e um modelo local), geração e
