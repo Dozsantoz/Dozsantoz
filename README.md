@@ -37,6 +37,30 @@ Também estudo o outro lado: jailbreak, prompt injection, formas de tirar um mod
 travar meus próprios agentes. Agente que conversa com cliente tem limite do que pode fazer, aprovação humana onde um
 erro sai caro e registro de cada ação.
 
+## Ferramentas e técnicas que domino
+
+Estou sempre em cima do que sai de novo em IA e coloco em uso. O que já sei usar hoje:
+
+- **Modelos e agentes de ponta:** Claude (Opus, Sonnet, Fable 5.2, apps instaláveis, Claude Docs, skills e o trabalho
+  com contexto longo), GPT-6.3 Astra, Codex com verificação visual, Gemini e Antigravity, MiniMax com contexto de 1
+  milhão de tokens, e o Muse da Meta, tanto o agente para negócios no Instagram e WhatsApp quanto o modelo por API.
+- **IA local:** modelos rodando na própria máquina, dos pequenos aos MoE como o Qwen 4 35B-A3B, para quando o dado não
+  pode sair de casa ou o custo de API não compensa.
+- **Orquestração:** n8n (fluxos que não gastam IA onde não precisa e agentes rodando em VPS), orquestradores de vários
+  agentes em terminal, fábrica de software com agentes, agentes que trabalham 24 horas, e a diferença entre melhorar o
+  modelo e melhorar o harness em volta dele.
+- **Imagem e vídeo com IA:** Nano Banana, Dreamina, Higgsfield com Remotion para animação, Google Flow, Kling,
+  Seedance, Genjutsu para apresentador virtual, Freebeat para trilha e clipe, motion design com IA e landing pages
+  cinematográficas.
+- **Produto e negócio:** construir e lançar app e SaaS, onboarding e conversão, vender IA para empresa tradicional,
+  máquina de conteúdo para SEO, canais dark e operação de agência.
+
+## Tecnologias
+
+Python, Go, Rust, JavaScript, Kotlin, Delphi, GDScript (Godot 4). Linux, Docker, systemd, QEMU/KVM, Postgres, Redis,
+SQLite, Cloudflare, Tailscale. WhatsApp e Instagram com e sem API. Claude, OpenAI, Gemini e Whisper. Android via adb.
+Meta Ads e Google Ads.
+
 ## Arquitetura
 
 Os sistemas que eu monto seguem algumas regras. A comunicação é por evento (webhooks e filas com lease), com
@@ -203,24 +227,6 @@ A maioria nasceu porque eu não queria continuar pagando por alguma coisa.
 - Um painel de gasto de IA, feito porque eu não sabia quanto cada serviço consumia. Mostra o consumo, a previsão e
   avisa antes de estourar o limite.
 
-## Ferramentas e técnicas que domino
-
-Estou sempre em cima do que sai de novo em IA e coloco em uso. O que já sei usar hoje:
-
-- **Modelos e agentes de ponta:** Claude (Opus, Sonnet, Fable 5.2, apps instaláveis, Claude Docs, skills e o trabalho
-  com contexto longo), GPT-6.3 Astra, Codex com verificação visual, Gemini e Antigravity, MiniMax com contexto de 1
-  milhão de tokens, e o Muse da Meta, tanto o agente para negócios no Instagram e WhatsApp quanto o modelo por API.
-- **IA local:** modelos rodando na própria máquina, dos pequenos aos MoE como o Qwen 4 35B-A3B, para quando o dado não
-  pode sair de casa ou o custo de API não compensa.
-- **Orquestração:** n8n (fluxos que não gastam IA onde não precisa e agentes rodando em VPS), orquestradores de vários
-  agentes em terminal, fábrica de software com agentes, agentes que trabalham 24 horas, e a diferença entre melhorar o
-  modelo e melhorar o harness em volta dele.
-- **Imagem e vídeo com IA:** Nano Banana, Dreamina, Higgsfield com Remotion para animação, Google Flow, Kling,
-  Seedance, Genjutsu para apresentador virtual, Freebeat para trilha e clipe, motion design com IA e landing pages
-  cinematográficas.
-- **Produto e negócio:** construir e lançar app e SaaS, onboarding e conversão, vender IA para empresa tradicional,
-  máquina de conteúdo para SEO, canais dark e operação de agência.
-
 ---
 
 ## Problemas que resolvi
@@ -250,9 +256,3 @@ Descobri comparando a última mensagem gravada com uma cópia independente e tra
 - [porteiro](https://github.com/Dozsantoz/porteiro): fila de mensagens com prioridade e entrega garantida, com 24 testes.
 - [claude-telegram](https://github.com/Dozsantoz/claude-telegram): Claude Code pelo Telegram, com áudio.
 - [santossound](https://github.com/Dozsantoz/santossound): player de música self-hosted, Android em Kotlin.
-
-## Tecnologias
-
-Python, Go, Rust, JavaScript, Kotlin, Delphi, GDScript (Godot 4). Linux, Docker, systemd, QEMU/KVM, Postgres, Redis,
-SQLite, Cloudflare, Tailscale. WhatsApp e Instagram com e sem API. Claude, OpenAI, Gemini e Whisper. Android via adb.
-Meta Ads e Google Ads.
