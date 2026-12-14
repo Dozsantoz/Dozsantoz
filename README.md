@@ -73,8 +73,15 @@ Outras peças de venda que construí:
   prioridade e ritmo controlado. Evita bloqueio do número por excesso e não perde mensagem quando algo cai.
 - Um monitor do número de cobranças. Clientes respondiam o aviso de cobrança e ninguém lia; agora o responsável é
   avisado na hora.
-- Um separador de pagamentos. Vários negócios recebiam na mesma conta do gateway; ele identifica de quem é cada
-  pagamento e avisa só o grupo certo.
+
+## Financeiro
+
+As finanças das duas empresas que eu toco, a FLUAgência e a dozsantos, rodam por API. As cobranças saem do gateway de
+pagamento, e um serviço escuta os eventos da conta e separa o que é de cada empresa e de cada cliente, mesmo com tudo
+caindo na mesma conta. Quando um pagamento entra, o comprovante é registrado e o grupo certo é avisado. Quando atrasa,
+o cliente recebe o lembrete pelo WhatsApp, e se ele responder o aviso alguém da equipe fica sabendo na hora. Os
+contratos são gerados e enviados para assinatura eletrônica por API, e a assinatura também dispara aviso. Contrato
+pessoal e contrato da agência seguem caminhos separados.
 
 ## Sites
 
