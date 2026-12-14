@@ -21,7 +21,7 @@ O detalhe de que mais me orgulho: **eu dei um celular de verdade pro agente.** E
 o app do WhatsApp num Android só dele, comandado pela rede. Abre a conversa, digita palavra por palavra, manda texto e
 vídeo, lê as respostas na tela e filtra as não lidas. Alterna entre dois números no mesmo aparelho e se reconecta
 sozinho se o celular mudar de IP. Pro WhatsApp, quem está do outro lado é uma pessoa mexendo no celular, no ritmo de
-uma pessoa. Foi isso que fez a automação parar de ser bloqueada.
+uma pessoa. Por isso a automação não é detectada.
 
 Junto disso vieram outras peças de venda:
 - **Automação de Direct do Instagram própria**, no lugar de um SaaS caro: quem comenta a palavra-chave no post recebe a
