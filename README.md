@@ -68,8 +68,10 @@ uma com o texto certo, ler a tela, usar a câmera. Tudo o que a API oficial não
 ## 🔌 Hardware, drivers e aparelhos
 
 Quando o fabricante não entrega, eu faço.
-- **Driver de vídeo escrito do zero**: meu adaptador USB→HDMI não tinha driver pro meu sistema. Fiz a engenharia
-  reversa do protocolo dele e desenvolvi o driver 100%. Uso todo dia.
+- **[Driver de vídeo aberto na marra](https://github.com/Dozsantoz/sm768-linux)**: meu adaptador USB→HDMI rodava a 120 Hz
+  com cara de 60 no Linux, e o driver do fabricante é fechado. Abri o binário no Ghidra, achei a espera ativa que
+  travava tudo e corrigi o driver em memória, sem mexer no arquivo original. Saiu de ~96 quadros irregulares pra 87,8
+  estáveis (desvio de 2,3 ms pra 0,3 ms), com a CPU caindo de ~190% pra ~120% e o notebook 20 °C mais frio. Uso todo dia.
 - **O sistema da minha TV**: tela inicial própria, só com o que eu uso, e a TV limpa e rápida, controlada também pelo
   computador.
 - **Aparelhos Bluetooth por dentro**: no momento estou destrinchando um intercomunicador de moto (chip, firmware e
