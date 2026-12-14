@@ -55,12 +55,6 @@ Estou sempre em cima do que sai de novo em IA e coloco em uso. O que já sei usa
 - **Produto e negócio:** construir e lançar app e SaaS, onboarding e conversão, vender IA para empresa tradicional,
   máquina de conteúdo para SEO, canais dark e operação de agência.
 
-## Tecnologias
-
-Python, Go, Rust, JavaScript, Kotlin, Delphi, GDScript (Godot 4). Linux, Docker, systemd, QEMU/KVM, Postgres, Redis,
-SQLite, Cloudflare, Tailscale. WhatsApp e Instagram com e sem API. Claude, OpenAI, Gemini e Whisper. Android via adb.
-Meta Ads e Google Ads.
-
 ## Arquitetura
 
 Os sistemas que eu monto seguem algumas regras. A comunicação é por evento (webhooks e filas com lease), com
