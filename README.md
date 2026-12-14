@@ -51,7 +51,8 @@ O que sustenta tudo isso é arquitetura pensada pra não cair e pra dar pra mexe
 
 ## Vendas no automático
 
-O que eu mais gosto de construir. Um **vendedor que trabalha sozinho, 24 horas**: ele procura pequenos negócios que ainda
+O que eu mais gosto de construir. Esse nasceu porque prospectar cliente pra site estava comendo meu dia inteiro, então
+eu fiz um **vendedor que trabalha sozinho, 24 horas**: ele procura pequenos negócios que ainda
 não têm site, estuda cada um, monta uma prévia do site da própria empresa, chama o dono no WhatsApp com uma abordagem
 pessoal, responde as dúvidas e conduz até o fechamento. Ninguém precisa ficar prospectando o dia inteiro.
 
@@ -62,7 +63,8 @@ sozinho se o celular mudar de IP. Pro WhatsApp, quem está do outro lado é uma 
 uma pessoa. Por isso a automação não é detectada.
 
 Junto disso vieram outras peças de venda:
-- **Automação de Direct do Instagram própria**, no lugar de um SaaS caro: quem comenta a palavra-chave no post recebe a
+- **Automação de Direct do Instagram própria**: cansei de pagar ManyChat, pra mim e pros clientes, e fiz o meu. Quem
+  comenta a palavra-chave no post recebe a
   mensagem com o link em segundos, passa por um fluxo de perguntas e chega quente no atendimento. Tem painel com login
   pra cada cliente.
 - **Olheiro de tráfego pago**: acompanha a conta de anúncios a cada 10 minutos e registra tudo que a agência muda. No
@@ -132,20 +134,34 @@ Passo muito tempo testando o limite dos modelos: **jailbreak, prompt injection**
 Não é por diversão (tá, um pouco é): quem sabe quebrar um agente é quem sabe proteger o seu. Os agentes que eu coloco
 em produção falam com cliente de verdade, então têm trava contra isso desde o primeiro dia.
 
-## IA e conteúdo
+## Conteúdo no automático
 
+- **Faro, minha marca pessoal no piloto automático.** Eu queria aparecer nas redes sem passar horas pensando em post.
+  O Faro acompanha o que está em alta na minha bolha, escreve no meu tom, publica no X quatro vezes por dia, monta
+  carrossel pro Instagram e post pro LinkedIn, responde quem interage e mede o que funcionou. Quando eu recuso um post,
+  ele aprende o porquê e ajusta o próprio guia.
+- **Palco da Bíblia: mais de 1 milhão de visualizações.** Um perfil de vídeos bíblicos feito de ponta a ponta por um agente
+  autônomo: ele escolhe o tema, escreve o roteiro, gera o vídeo com voz, um revisor aprova e ele publica dezenas de vezes
+  por dia nos horários que rendem mais. O melhor vídeo passou de 200 mil views.
+- **Fábrica de canais dark no YouTube.** Um sistema rodando no meu servidor que pesquisa nicho, escreve roteiro, narra,
+  monta o vídeo e publica sozinho. Já soltou 90 vídeos.
 - **Gerador de posts no padrão de cada marca**, com um verificador automático e aprovação humana antes de publicar.
 - **Vídeos de treinamento que se fazem sozinhos**: o script usa o sistema, grava a tela, narra com voz clonada
   sincronizada à legenda e renderiza em duas máquinas.
-- **Transcrição em GPU**, cortes de vídeo e um **painel que mostra quanto cada serviço gasta de IA**, com previsão e
-  alerta antes de estourar o limite.
 
 ## Ferramentas que fiz pra mim
 
-- **Gravador de reunião**: um botão grava a tela, o meu microfone e o som do computador (a voz de quem está do outro
-  lado), até em monitor ligado por adaptador USB, onde os gravadores comuns não enxergam nada. Depois transcreve e vira ata.
-- **Meu próprio "Spotify"** ([santossound](https://github.com/Dozsantoz/santossound)), **o Claude Code pelo Telegram**
-  ([claude-telegram](https://github.com/Dozsantoz/claude-telegram)) e um painel que mostra quanto cada serviço gasta de IA.
+Quase tudo aqui começou do mesmo jeito: cansei de pagar por alguma coisa ou de depender dela.
+- **[Gravador de reunião](https://github.com/Dozsantoz/gravar-reuniao)**: eu não queria pagar app de reunião com IA todo
+  mês. Um botão grava a tela, o meu microfone e o som do computador (a voz de quem está do outro lado), até em monitor
+  ligado por adaptador USB, onde os gravadores comuns não enxergam nada. Depois transcreve e vira ata.
+- **[Meu próprio "Spotify"](https://github.com/Dozsantoz/santossound)**: cansei de pagar streaming de música. App Android
+  meu, com servidor em casa.
+- **[Claude Code pelo Telegram](https://github.com/Dozsantoz/claude-telegram)**: queria mandar o agente do meu computador
+  trabalhar enquanto eu estava na rua, inclusive por áudio.
+- **Painel de gasto de IA**: eu não sabia quanto cada serviço consumia e tinha medo de estourar o limite no meio da
+  semana. Agora mostra tudo, com previsão e alerta.
+- **Transcrição em GPU**: sai de graça numa GPU na nuvem, cai pro meu servidor se ela não estiver disponível.
 
 ---
 
@@ -169,6 +185,8 @@ pegou no primeiro dia.
 ## Projetos abertos
 
 - [**sm768-linux**](https://github.com/Dozsantoz/sm768-linux): adaptador USB→HDMI liso no Linux, com engenharia reversa do driver fechado do fabricante.
+- [**gravar-reuniao**](https://github.com/Dozsantoz/gravar-reuniao): um botão grava tela, microfone e o som do computador, até em monitor por adaptador USB.
+- [**rtl8821ce-fix**](https://github.com/Dozsantoz/rtl8821ce-fix): Wi-Fi Realtek lento e instável no Linux, diagnóstico e dois patches de driver.
 - [**caixa-preta**](https://github.com/Dozsantoz/caixa-preta): sinais vitais do servidor a cada minuto, fora da máquina, e alerta no Telegram em 2 a 3 min.
 - [**trava-global**](https://github.com/Dozsantoz/trava-global): um job pesado por vez, limites por serviço e medição antes e depois.
 - [**porteiro**](https://github.com/Dozsantoz/porteiro): fila de mensagens com prioridade, ritmo e entrega garantida (24 testes).
