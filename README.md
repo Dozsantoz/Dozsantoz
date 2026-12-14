@@ -199,6 +199,18 @@ A maioria nasceu porque eu não queria continuar pagando por alguma coisa.
 - Um painel de gasto de IA, feito porque eu não sabia quanto cada serviço consumia. Mostra o consumo, a previsão e
   avisa antes de estourar o limite.
 
+## Como eu aprendo
+
+Acompanho de perto quem está na frente em IA aplicada e automação: Ratos de IA, Viktor Kav, Lucas Montano, Deyvin,
+Max Carrau, Rafael Quintanilha e outros. Mas não fico só assistindo. Montei um agente que baixa o vídeo, transcreve,
+tira prints dos momentos importantes, cruza com outras fontes, separa quem está vendendo curso de quem é independente
+e checa as afirmações principais antes de eu decidir o que adotar. O que funciona vira prática no mesmo dia.
+
+Até agora são mais de 200 vídeos estudados e anotados, 66 estudos mais aprofundados (de ferramentas de IA a modelos de
+negócio) e 33 skills que meus agentes usam no dia a dia. Várias delas nasceram direto desses estudos: pesquisa com
+verificação de fonte, cortes de vídeo, copy no método Ogilvy e Schwartz, relatórios de anúncios, geração de imagem e
+o próprio agente de estudo.
+
 ---
 
 ## Problemas que resolvi
