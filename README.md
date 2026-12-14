@@ -18,7 +18,7 @@ diferentes. Os que dá pra abrir estão aqui embaixo, e vou abrindo mais conform
 
 ## Fluência em IA
 
-Trabalho com IA agêntica todo dia, e não como curiosidade: é assim que eu construo e é o que roda nos sistemas que
+Trabalho com IA agêntica desde dezembro de 2025, todo dia, e não como curiosidade: é assim que eu construo e é o que roda nos sistemas que
 eu entrego. Uso o modelo certo pra cada tarefa, com o custo na ponta do lápis.
 
 - **Agentes de código:** Claude Code é minha ferramenta principal, junto com Codex, Gemini (Antigravity), OpenCode e
@@ -27,7 +27,7 @@ eu entrego. Uso o modelo certo pra cada tarefa, com o custo na ponta do lápis.
 - **Modelos por API:** Anthropic (Opus, Sonnet, Haiku), OpenAI, Gemini/Vertex e Cloudflare Workers AI. Faço roteamento
   por custo (o barato faz o volume, o caro decide), cache de prompt e um painel que mostra o gasto de cada serviço.
 - **Voz, imagem e vídeo:** Whisper large-v3 em GPU, voz clonada (ElevenLabs, Fish Audio e um modelo local), geração e
-  edição de imagem (FLUX, Gemini, GPT Image), vídeo com IA no Higgsfield (Kling, Seedance) e no Google Flow (Veo,
+  edição de imagem (FLUX, Gemini, GPT Image), vídeo com IA no Kling, no Higgsfield (Seedance) e no Google Flow (Veo,
   troca de personagem com Omni) e pipeline de vídeo inteiro automatizado.
 - **Agentes em produção, com ferramentas de verdade:** eles mexem em WhatsApp, Instagram, navegador (pelo protocolo de
   depuração do Chrome), celular (adb), planilha, banco de dados e servidor. MCP rodando local, auditado antes de ligar.
