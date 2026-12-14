@@ -1,218 +1,198 @@
-# Oi, eu sou o Gabriel
+# Gabriel Doz Santos
 
-Eu resolvo problema de negócio com sistema. Sento junto com quem toca a empresa, vejo onde o dia está sendo desperdiçado
-(ou onde o dinheiro está escapando) e coloco alguma coisa rodando pra resolver. Não é protótipo bonito pra apresentação:
-é robô vendendo de madrugada, painel que o dono abre no celular, servidor que não cai mais.
-
-Lá fora chamam isso de **Forward Deployed Engineer**. Eu chamo de fazer funcionar. Pra isso eu mexo em tudo que precisar:
-backend, Linux, celular, banco de dados, engenharia reversa, IA, site. Se o problema está lá, eu vou até lá.
+Construo sistemas para empresas: robôs de venda e atendimento, automações com IA, integrações, sites e a
+infraestrutura que mantém tudo isso rodando. O trabalho começa dentro da operação do cliente, entendendo onde ele
+perde tempo ou dinheiro, e termina com o sistema em produção e monitorado. Lá fora esse papel tem nome: Forward
+Deployed Engineer.
 
 São Paulo, Brasil · [dozsantos.com](https://dozsantos.com) · [LinkedIn](https://www.linkedin.com/in/dozsantos) · [Instagram @odozsantos](https://www.instagram.com/odozsantos) · gabriel@dozsantos.com
 
-Em números: esta conta eu comecei a usar em junho de 2026; antes disso eu trabalhava em outra conta do GitHub. Somando
-as duas, foram **mais de 15 mil commits no último ano**. Aqui são **mais de 80 repositórios**, quase todos privados,
-porque é código de cliente e de sistema em produção. Só em dezembro, até o dia 14, foram 745 commits em 18 projetos
-diferentes. Os que dá pra abrir estão aqui embaixo, e vou abrindo mais conforme separo o que é de cliente.
+Uso esta conta do GitHub desde junho de 2026; antes trabalhava em outra. Somando as duas, foram mais de 15 mil commits
+no último ano. Aqui são mais de 80 repositórios, quase todos privados porque são código de cliente ou de sistema em
+produção. Em dezembro, até o dia 14, foram 745 commits em 18 projetos. Os que posso abrir estão no fim da página.
 
 ---
 
-## Fluência em IA
+## IA
 
-Trabalho com IA agêntica desde dezembro de 2025, todo dia, e não como curiosidade: é assim que eu construo e é o que roda nos sistemas que
-eu entrego. Uso o modelo certo pra cada tarefa, com o custo na ponta do lápis.
+Trabalho com IA agêntica desde dezembro de 2025, todos os dias. É com ela que eu desenvolvo e é ela que roda em boa
+parte do que eu entrego.
 
-- **Agentes de código:** Claude Code é minha ferramenta principal, junto com Codex, Gemini (Antigravity), OpenCode e
-  DeepSeek. Oriento vários agentes em paralelo, com um verificador cético revisando o trabalho dos outros antes de
-  qualquer coisa ir pra produção.
-- **Agentes autônomos:** Hermes Agent rodando no meu servidor como assistente pelo Telegram (com memória, tarefas
-  agendadas e acesso às ferramentas), além de OpenBot e Grok.
-- **Modelos por API:** Anthropic (Opus, Sonnet, Haiku), OpenAI, Gemini/Vertex e Cloudflare Workers AI. Faço roteamento
-  por custo (o barato faz o volume, o caro decide), cache de prompt e um painel que mostra o gasto de cada serviço.
-- **Voz, imagem e vídeo:** Whisper large-v3 em GPU, voz clonada (ElevenLabs, Fish Audio e um modelo local), geração e
-  edição de imagem (FLUX, Gemini, GPT Image), vídeo com IA no Kling, no Higgsfield (Seedance) e no Google Flow (Veo,
-  troca de personagem com Omni) e pipeline de vídeo inteiro automatizado.
-- **Agentes em produção, com ferramentas de verdade:** eles mexem em WhatsApp, Instagram, navegador (pelo protocolo de
-  depuração do Chrome), celular (adb), planilha, banco de dados e servidor. MCP rodando local, auditado antes de ligar.
-- **Segurança de agente:** sei fazer jailbreak e prompt injection, então sei onde travar. Agente que fala com cliente
-  tem limite de ação, aprovação humana onde o erro custa caro e registro de tudo que fez.
+Para escrever código uso principalmente o Claude Code, e também Codex, Gemini (Antigravity), OpenCode e DeepSeek.
+Costumo rodar vários agentes em paralelo, com um agente separado revisando o trabalho dos outros antes de ir para
+produção. No meu servidor roda o Hermes Agent, que uso como assistente pelo Telegram, com memória e tarefas agendadas.
+Também já usei OpenBot e Grok.
 
-## Arquitetura de software
+Pelas APIs trabalho com Anthropic (Opus, Sonnet e Haiku), OpenAI, Gemini/Vertex e Cloudflare Workers AI. Escolho o
+modelo pelo custo de cada tarefa: o barato faz o volume e o caro só entra na decisão. Um painel meu mostra quanto cada
+serviço gasta.
 
-O que sustenta tudo isso é arquitetura pensada pra não cair e pra dar pra mexer depois.
+Em voz, imagem e vídeo: Whisper large-v3 em GPU, voz clonada (ElevenLabs, Fish Audio e um modelo local), imagem com
+FLUX, Gemini e GPT Image, e vídeo com Kling, Higgsfield (Seedance) e Google Flow (Veo e Omni).
 
-- **Sistemas orientados a evento:** webhooks, filas com lease, idempotência e deduplicação, retry com backoff e
-  dead letter. Mensagem não se perde quando algo cai no meio do caminho.
-- **Observabilidade desde o começo:** métricas, logs estruturados, telemetria fora da máquina e alerta antes do
-  cliente perceber.
-- **Infra como código e deploy seguro:** serviços e timers no systemd, Docker Compose, túnel Cloudflare na frente,
-  homologação antes de produção e backup do banco antes de qualquer migração.
-- **Dados:** Postgres, Redis e SQLite, cada um onde faz sentido, com isolamento entre serviços e segredo fora do código.
-- **Qualidade:** testes automatizados, CI no GitHub Actions e revisão de código, inclusive feita por agentes.
-- **Modernização:** quebro sistema legado em partes, migro aos poucos e mantenho a regra de negócio funcionando
-  durante a troca (Delphi pra JavaScript, depois Go e Rust).
+Os agentes que coloco em produção usam ferramentas de verdade: WhatsApp, Instagram, navegador (pelo protocolo de
+depuração do Chrome), celular via adb, planilhas, banco de dados. Uso MCP local e audito cada servidor antes de ligar.
 
-## Vendas no automático
+Também estudo o outro lado: jailbreak, prompt injection, formas de tirar um modelo do roteiro. É isso que me permite
+travar meus próprios agentes. Agente que conversa com cliente tem limite do que pode fazer, aprovação humana onde um
+erro sai caro e registro de cada ação.
 
-O que eu mais gosto de construir. Esse nasceu porque prospectar cliente pra site estava comendo meu dia inteiro, então
-eu fiz um **vendedor que trabalha sozinho, 24 horas**: ele procura pequenos negócios que ainda
-não têm site, estuda cada um, monta uma prévia do site da própria empresa, chama o dono no WhatsApp com uma abordagem
-pessoal, responde as dúvidas e conduz até o fechamento. Ninguém precisa ficar prospectando o dia inteiro.
+## Arquitetura
 
-O detalhe de que mais me orgulho: **eu dei um celular de verdade pro agente.** Em vez de API ou WhatsApp Web, ele usa
-o app do WhatsApp num Android só dele, comandado pela rede. Abre a conversa, digita palavra por palavra, manda texto e
-vídeo, lê as respostas na tela e filtra as não lidas. Alterna entre dois números no mesmo aparelho e se reconecta
-sozinho se o celular mudar de IP. Pro WhatsApp, quem está do outro lado é uma pessoa mexendo no celular, no ritmo de
-uma pessoa. Por isso a automação não é detectada.
+Os sistemas que eu monto seguem algumas regras. A comunicação é por evento (webhooks e filas com lease), com
+idempotência, deduplicação e retry com backoff, para nenhuma mensagem se perder se algo cair no meio. Métricas, logs e
+alertas entram desde o primeiro dia. O deploy passa por homologação antes de produção, e o banco ganha backup antes de
+qualquer migração. Cada serviço tem seu usuário, seus limites e seus segredos fora do código. Uso Postgres, Redis ou
+SQLite conforme o caso, testes automatizados e CI no GitHub Actions.
 
-Junto disso vieram outras peças de venda:
-- **Automação de Direct do Instagram própria**: cansei de pagar ManyChat, pra mim e pros clientes, e fiz o meu. Quem
-  comenta a palavra-chave no post recebe a
-  mensagem com o link em segundos, passa por um fluxo de perguntas e chega quente no atendimento. Tem painel com login
-  pra cada cliente.
-- **Olheiro de tráfego pago**: acompanha a conta de anúncios a cada 10 minutos e registra tudo que a agência muda. No
-  primeiro dia achou leads pagos que nunca chegavam no WhatsApp, porque a campanha tinha mudado pra formulário.
+Também modernizo sistemas antigos. Já migrei um sistema de Delphi para JavaScript e depois para Go e Rust, aos poucos,
+sem parar a regra de negócio que a empresa usava havia anos.
+
+## Vendas
+
+O projeto de que mais gosto é um vendedor autônomo. Comecei porque prospectar clientes para sites estava ocupando o
+meu dia. Ele procura pequenos negócios sem site, estuda cada um, monta uma prévia do site da própria empresa, chama o
+dono no WhatsApp com uma mensagem pessoal, responde as dúvidas e leva a conversa até o fechamento.
+
+Ele não usa API nem WhatsApp Web. Ele tem um celular Android só dele, controlado pela rede, e usa o app do WhatsApp
+como uma pessoa usaria: abre a conversa, digita palavra por palavra, manda texto e vídeo, lê as respostas na tela e
+filtra as não lidas. Troca entre dois números no mesmo aparelho e se reconecta sozinho se o IP do celular mudar. Para o
+WhatsApp é uma pessoa no celular, e por isso a automação não é detectada.
+
+Outras peças de venda que construí:
+
+- Uma automação de Direct do Instagram, porque cansei de pagar ManyChat para mim e para clientes. Quem comenta a
+  palavra-chave no post recebe a mensagem com o link em segundos e passa por um fluxo de perguntas. Cada cliente tem
+  login num painel.
+- Um monitor de tráfego pago que lê a conta de anúncios a cada 10 minutos e registra o que a agência mudou. No primeiro
+  dia encontrou leads pagos que não chegavam ao WhatsApp porque a campanha tinha passado a usar formulário.
 
 ## Atendimento e mensagens
 
-- **[Porteiro](https://github.com/Dozsantoz/porteiro)**: todos os robôs mandam mensagem pela mesma fila, com prioridade e
-  ritmo controlado. Nada de número bloqueado por excesso, nada de mensagem perdida quando algo cai.
-- **Recepcionista do número de cobranças**: o cliente respondia o aviso de cobrança e ninguém lia. Agora o responsável
-  fica sabendo na hora.
-- **Vigia de pagamentos**: pagamentos de vários negócios caíam na mesma conta. Ele separa de quem é cada um e avisa só
-  quem precisa saber.
+- [Porteiro](https://github.com/Dozsantoz/porteiro): uma fila única por onde todos os robôs mandam mensagem, com
+  prioridade e ritmo controlado. Evita bloqueio do número por excesso e não perde mensagem quando algo cai.
+- Um monitor do número de cobranças. Clientes respondiam o aviso de cobrança e ninguém lia; agora o responsável é
+  avisado na hora.
+- Um separador de pagamentos. Vários negócios recebiam na mesma conta do gateway; ele identifica de quem é cada
+  pagamento e avisa só o grupo certo.
 
-## Sites e e-commerce
+## Sites
 
-Mais de 180 sites construídos, de hotel e restaurante a escola de inglês, corretora de seguros, oficina,
-certificadora e igreja, além de lojas virtuais. Também faço site sob medida que conversa com o resto da operação:
-formulário que cai direto no WhatsApp, painel do cliente, integração com pagamento.
+Mais de 180 sites construídos, para hotel, restaurante, escola de inglês, corretora de seguros, oficina, certificadora,
+igreja e lojas virtuais. Quando o site precisa conversar com o resto da operação, faço a integração: formulário que cai
+no WhatsApp, painel do cliente, pagamento.
 
-## Celular no controle total
+## Celular
 
-Celular, pra mim, é mais uma máquina pra automatizar. Já transformei um Android parado em servidor (Linux rodando
-dentro dele), e controlo celular 100% por comando: abrir app, postar story com adesivo, mandar mensagem no Direct uma a
-uma com o texto certo, ler a tela, usar a câmera. Tudo o que a API oficial não deixa fazer, o celular faz.
+Trato celular como mais uma máquina. Tenho um Android antigo funcionando como servidor, com Linux rodando dentro dele, e
+controlo celulares inteiramente por comando: abrir apps, postar story com adesivo, mandar Direct um a um, ler a tela,
+usar a câmera. Uso isso para tudo que a API oficial não permite.
 
-## Servidores, Linux e otimização
+## Infraestrutura
 
-A infraestrutura que eu mantenho hoje, tudo administrado por mim:
-- **Três servidores de home lab** em casa, rodando dezenas de serviços 24/7: bancos, robôs, render de vídeo, IA.
-- **VPS na Hostinger** e **quatro máquinas virtuais na Oracle Cloud** (robôs leves, monitoramento, sites
-  espelhados e app de cliente), ligadas com o home lab numa rede privada
-  (Tailscale), com túnel Cloudflare na frente e monitor externo que avisa no Telegram quando algo cai.
-- **Hospedagem compartilhada** com os sites dos clientes, e-mail e domínio, do DNS ao certificado.
-- **Máquinas virtuais com QEMU/KVM**, inclusive com disco criptografado, pra isolar trabalho pesado do resto.
-- Sei onde cada coisa deve morar: banco e serviço vivo no SSD, mídia e arquivo no HD, backup fora da máquina.
-- **[caixa-preta](https://github.com/Dozsantoz/caixa-preta)** e **[trava-global](https://github.com/Dozsantoz/trava-global)**
-  nasceram de um servidor que caía seco, sem deixar log nenhum (a história está ali embaixo).
-- **Fazer coisa rodar no Linux** que "só roda no Windows": jogos, ferramentas, programas inteiros. E **portar sistema de
-  Windows pra Linux** quando vale a pena.
-- Otimização com método: meço antes, mexo numa coisa só, meço depois na mesma carga. Exemplo: troquei o encode de vídeo
-  do servidor pra aceleração por hardware e ficou 3,2× mais rápido.
+O que eu administro hoje:
 
-## Hardware, drivers e aparelhos
+- Três servidores de home lab, com dezenas de serviços rodando 24 horas: bancos, robôs, render de vídeo e IA.
+- Uma VPS na Hostinger e quatro máquinas virtuais na Oracle Cloud (robôs leves, monitoramento, sites espelhados e um
+  app de cliente), ligadas ao home lab por rede privada (Tailscale), com túnel Cloudflare na frente e um monitor externo
+  que avisa no Telegram quando algo cai.
+- Hospedagem compartilhada com sites de clientes, e-mail e domínios, do DNS ao certificado.
+- Máquinas virtuais com QEMU/KVM, inclusive com disco criptografado, para isolar trabalho pesado.
 
-Quando o fabricante não entrega, eu faço.
-- **[Driver de vídeo aberto na marra](https://github.com/Dozsantoz/sm768-linux)**: meu adaptador USB→HDMI rodava a 120 Hz
-  com cara de 60 no Linux, e o driver do fabricante é fechado. Abri o binário no Ghidra, achei a espera ativa que
-  travava tudo e corrigi o driver em memória, sem mexer no arquivo original. Saiu de ~96 quadros irregulares pra 87,8
-  estáveis (desvio de 2,3 ms pra 0,3 ms), com a CPU caindo de ~190% pra ~120% e o notebook 20 °C mais frio. Uso todo dia.
-- **O sistema da minha TV**: tela inicial própria, só com o que eu uso, e a TV limpa e rápida, controlada também pelo
-  computador.
-- **Aparelhos Bluetooth por dentro**: no momento estou destrinchando um intercomunicador de moto (chip, firmware e
-  canal de configuração) pra fazer ele fazer o que o app oficial não faz.
+Coloco banco e serviço ativo em SSD, mídia e arquivo em HD, e backup fora da máquina.
+
+Também faço rodar no Linux programas e jogos feitos para Windows, e porto sistemas de Windows para Linux quando faz
+sentido. Otimização eu faço medindo: um número antes, uma mudança, o mesmo número depois, na mesma carga. Um exemplo foi
+trocar o encode de vídeo do servidor para aceleração por hardware, que ficou 3,2 vezes mais rápido.
+
+## Hardware e drivers
+
+Meu adaptador USB→HDMI rodava a 120 Hz parecendo 60 no Linux, e o driver do fabricante é fechado. Abri o binário no
+Ghidra, encontrei uma espera ativa que segurava os quadros e corrigi o comportamento em memória, sem alterar o arquivo
+original. Foi de cerca de 96 quadros por segundo irregulares para 87,8 estáveis, com o desvio entre quadros caindo de
+2,3 ms para 0,3 ms, a CPU de cerca de 190% para 120% e o notebook uns 20 °C mais frio. O código está em
+[sm768-linux](https://github.com/Dozsantoz/sm768-linux).
+
+Também diagnostiquei e corrigi o Wi-Fi Realtek RTL8821CE no Linux ([rtl8821ce-fix](https://github.com/Dozsantoz/rtl8821ce-fix)),
+fiz um sistema próprio para a minha TV (tela inicial só com o que uso, controle pelo computador) e estou fazendo
+engenharia reversa de um intercomunicador Bluetooth de moto para configurar o que o app oficial não deixa.
 
 ## Jogos multiplayer
 
-Montei um [servidor autoritativo em Godot 4](https://github.com/Dozsantoz/godot-mmo-aoi) pra responder uma pergunta
-que todo jogo online enfrenta: o que acontece quando 300 jogadores param na mesma praça? Liguei uma otimização de cada
-vez, na mesma cena, com 300 clientes simulados, e medi tudo. A versão ingênua (JSON, uma mensagem por jogador) mal
-passava de 2 ticks por segundo. Com lote, protocolo binário, área de interesse, frequência por distância, delta e um
-canal por célula do mapa, o servidor segura 20 ticks por segundo mandando 117 vezes menos dados pra cada jogador.
-No meio do caminho a área de interesse calculada por cliente virou o novo gargalo, e foi o próprio teste que mostrou.
+Fiz um [servidor autoritativo em Godot 4](https://github.com/Dozsantoz/godot-mmo-aoi) para medir o que acontece quando
+300 jogadores ficam na mesma área. Liguei uma otimização por vez, na mesma cena, com 300 clientes simulados. A versão
+ingênua (JSON, uma mensagem por jogador) ficava em 2 ticks por segundo. Com envio em lote, protocolo binário, área de
+interesse, frequência por distância, delta e um canal por célula do mapa, o servidor manteve 20 ticks por segundo
+mandando 117 vezes menos dados para cada jogador. No meio, o cálculo de área de interesse por jogador virou o novo
+gargalo, e o próprio teste mostrou isso.
 
 ## Engenharia reversa e segurança
 
-Gosto de entender como as coisas funcionam por dentro, principalmente quando não tem documentação nenhuma.
-- **Engenharia reversa de sistemas**: ler o que o programa manda pela rede, entender o protocolo, achar o que ele guarda
-  e integrar com ele mesmo sem API.
-- **Jogos**: mods, automação e engenharia reversa do cliente. Saber como um bot ou um cheat funciona por dentro é
-  exatamente o que você precisa pra proteger um jogo contra eles.
-- **Segurança ofensiva**: olho pra um sistema do jeito que um invasor olharia, acho a brecha e mostro como fechar.
+Faço engenharia reversa de sistemas sem documentação: leio o que o programa manda pela rede, entendo o protocolo e
+integro com ele sem API. Em jogos, já fiz mods, automação e engenharia reversa do cliente, o que ajuda a entender como
+bots e cheats funcionam e como bloquear. Também faço testes de segurança: procuro as brechas de um sistema do jeito que
+um atacante procuraria e mostro como fechar.
 
-## Modernização de sistemas antigos
+## Conteúdo automático
 
-Sistema legado não precisa ser jogado fora. Já levei sistema em **Delphi para JavaScript** e depois para **Go e Rust**,
-mantendo a regra de negócio que a empresa usava há anos e ganhando velocidade, manutenção e a chance de rodar em qualquer
-lugar.
+- Faro: cuida da minha presença nas redes. Acompanha o que está em alta no meu nicho, escreve no meu tom, publica no X
+  quatro vezes por dia, monta carrosséis para o Instagram e posts para o LinkedIn, responde comentários e mede o
+  resultado. Quando recuso um post, ele registra o motivo e ajusta o próprio guia.
+- Palco da Bíblia: um perfil de vídeos bíblicos feito inteiro por um agente. Ele escolhe o tema, escreve o roteiro,
+  gera o vídeo com voz, passa por um revisor e publica várias vezes por dia nos horários que rendem mais. Passou de
+  1 milhão de visualizações, e o vídeo mais visto passou de 200 mil.
+- Uma fábrica de canais dark no YouTube que pesquisa nicho, escreve, narra, monta e publica os vídeos sozinha. Publicou
+  90 vídeos.
+- Um gerador de posts no padrão visual de cada cliente, com verificação automática e aprovação humana.
+- Vídeos de treinamento gerados por script: ele usa o sistema, grava a tela, narra com voz clonada sincronizada à
+  legenda e renderiza em duas máquinas.
 
-## Manipulação de IA
+## Ferramentas próprias
 
-Passo muito tempo testando o limite dos modelos: **jailbreak, prompt injection** e fazer a IA sair do roteiro.
-Não é por diversão (tá, um pouco é): quem sabe quebrar um agente é quem sabe proteger o seu. Os agentes que eu coloco
-em produção falam com cliente de verdade, então têm trava contra isso desde o primeiro dia.
+A maioria nasceu porque eu não queria continuar pagando por alguma coisa.
 
-## Conteúdo no automático
-
-- **Faro, minha marca pessoal no piloto automático.** Eu queria aparecer nas redes sem passar horas pensando em post.
-  O Faro acompanha o que está em alta na minha bolha, escreve no meu tom, publica no X quatro vezes por dia, monta
-  carrossel pro Instagram e post pro LinkedIn, responde quem interage e mede o que funcionou. Quando eu recuso um post,
-  ele aprende o porquê e ajusta o próprio guia.
-- **Palco da Bíblia: mais de 1 milhão de visualizações.** Um perfil de vídeos bíblicos feito de ponta a ponta por um agente
-  autônomo: ele escolhe o tema, escreve o roteiro, gera o vídeo com voz, um revisor aprova e ele publica dezenas de vezes
-  por dia nos horários que rendem mais. O melhor vídeo passou de 200 mil views.
-- **Fábrica de canais dark no YouTube.** Um sistema rodando no meu servidor que pesquisa nicho, escreve roteiro, narra,
-  monta o vídeo e publica sozinho. Já soltou 90 vídeos.
-- **Gerador de posts no padrão de cada marca**, com um verificador automático e aprovação humana antes de publicar.
-- **Vídeos de treinamento que se fazem sozinhos**: o script usa o sistema, grava a tela, narra com voz clonada
-  sincronizada à legenda e renderiza em duas máquinas.
-
-## Ferramentas que fiz pra mim
-
-Quase tudo aqui começou do mesmo jeito: cansei de pagar por alguma coisa ou de depender dela.
-- **[Gravador de reunião](https://github.com/Dozsantoz/gravar-reuniao)**: eu não queria pagar app de reunião com IA todo
-  mês. Um botão grava a tela, o meu microfone e o som do computador (a voz de quem está do outro lado), até em monitor
-  ligado por adaptador USB, onde os gravadores comuns não enxergam nada. Depois transcreve e vira ata.
-- **[Meu próprio "Spotify"](https://github.com/Dozsantoz/santossound)**: cansei de pagar streaming de música. App Android
-  meu, com servidor em casa.
-- **[Claude Code pelo Telegram](https://github.com/Dozsantoz/claude-telegram)**: queria mandar o agente do meu computador
-  trabalhar enquanto eu estava na rua, inclusive por áudio.
-- **Painel de gasto de IA**: eu não sabia quanto cada serviço consumia e tinha medo de estourar o limite no meio da
-  semana. Agora mostra tudo, com previsão e alerta.
-- **Transcrição em GPU**: sai de graça numa GPU na nuvem, cai pro meu servidor se ela não estiver disponível.
+- [gravar-reuniao](https://github.com/Dozsantoz/gravar-reuniao): grava a tela, o meu microfone e o som do computador
+  com um botão, inclusive em monitor ligado por adaptador USB, onde os gravadores comuns não funcionam. Depois a
+  gravação é transcrita e vira ata. Fiz para não pagar assinatura de app de reunião.
+- [santossound](https://github.com/Dozsantoz/santossound): meu player de música, app Android com servidor em casa, no
+  lugar do streaming pago.
+- [claude-telegram](https://github.com/Dozsantoz/claude-telegram): para mandar o agente do meu computador trabalhar
+  quando estou na rua, inclusive por áudio.
+- Um painel de gasto de IA, feito porque eu não sabia quanto cada serviço consumia. Mostra o consumo, a previsão e
+  avisa antes de estourar o limite.
 
 ---
 
-## Problemas difíceis que já resolvi
+## Problemas que resolvi
 
-**O servidor que caía sem deixar rastro.** De 13 vezes que ligou, 12 terminaram em queda seca. Montei uma caixa-preta
-que manda os sinais vitais pra fora a cada minuto. Na queda seguinte a resposta apareceu: um job pesado levava o load de
-4 pra 35 em 3 minutos. Isolei a carga sem desligar nenhum serviço. A queda seguinte foi com a máquina parada, mas a CPU a
-97 °C: era calor. Troquei a pasta térmica e medi de novo: de 69–87 °C pra 50 °C. Nunca mais caiu.
+Um servidor caía sem deixar log: 12 de 13 boots terminaram em desligamento seco. Criei a
+[caixa-preta](https://github.com/Dozsantoz/caixa-preta), que envia temperatura, carga, memória e o processo mais pesado
+para fora da máquina a cada minuto. A queda seguinte mostrou um job pesado levando o load de 4 para 35 em 3 minutos;
+isolei essa carga com a [trava-global](https://github.com/Dozsantoz/trava-global) sem desligar serviço nenhum. A outra
+queda aconteceu com a máquina parada e a CPU a 97 °C. Era calor. Depois da troca de pasta térmica, a temperatura na
+mesma carga foi de 69–87 °C para 50 °C, e o servidor não caiu mais.
 
-**WhatsApp parado há 31 horas com tudo dizendo "conectado".** O banco por trás da API reiniciava em loop por causa de um
-arquivo cortado numa queda de energia. Achei pelo log, consertei em 2 minutos sem perder a fila e coloquei um alarme
-pra isso nunca mais passar batido.
+Um número de WhatsApp ficou 31 horas sem enviar nada enquanto o sistema mostrava "conectado". O Redis por trás da API
+reiniciava em loop por causa de um arquivo cortado numa queda de energia. Encontrei pelo log, reparei o arquivo em 2
+minutos sem perder a fila e adicionei um alerta para esse caso.
 
-**O número que estava online e não recebia nada.** As chaves de criptografia da sessão tinham saído de sincronia.
-Descobri comparando a última mensagem gravada com uma cópia independente, e o conserto virou um comando só.
-
-**Lead pago sumindo no caminho.** A campanha mudou pra formulário e esses contatos não chegavam no atendimento. O olheiro
-pegou no primeiro dia.
+Outro número aparecia online e não recebia mensagens. As chaves de criptografia da sessão estavam fora de sincronia.
+Descobri comparando a última mensagem gravada com uma cópia independente e transformei o reparo em um comando.
 
 ## Projetos abertos
 
-- [**godot-mmo-aoi**](https://github.com/Dozsantoz/godot-mmo-aoi): 300 jogadores na mesma praça em Godot 4, com teste de carga e cada otimização de rede medida separada. 117× menos banda por jogador mantendo 20 ticks/s.
-- [**sm768-linux**](https://github.com/Dozsantoz/sm768-linux): adaptador USB→HDMI liso no Linux, com engenharia reversa do driver fechado do fabricante.
-- [**gravar-reuniao**](https://github.com/Dozsantoz/gravar-reuniao): um botão grava tela, microfone e o som do computador, até em monitor por adaptador USB.
-- [**rtl8821ce-fix**](https://github.com/Dozsantoz/rtl8821ce-fix): Wi-Fi Realtek lento e instável no Linux, diagnóstico e dois patches de driver.
-- [**caixa-preta**](https://github.com/Dozsantoz/caixa-preta): sinais vitais do servidor a cada minuto, fora da máquina, e alerta no Telegram em 2 a 3 min.
-- [**trava-global**](https://github.com/Dozsantoz/trava-global): um job pesado por vez, limites por serviço e medição antes e depois.
-- [**porteiro**](https://github.com/Dozsantoz/porteiro): fila de mensagens com prioridade, ritmo e entrega garantida (24 testes).
-- [**claude-telegram**](https://github.com/Dozsantoz/claude-telegram): converse com o Claude Code do seu computador pelo Telegram, inclusive por áudio.
-- [**santossound**](https://github.com/Dozsantoz/santossound): meu próprio "Spotify", app Android em Kotlin com servidor self-hosted.
+- [godot-mmo-aoi](https://github.com/Dozsantoz/godot-mmo-aoi): servidor Godot 4 com 300 jogadores e cada otimização de rede medida.
+- [sm768-linux](https://github.com/Dozsantoz/sm768-linux): correção do driver fechado de um adaptador USB→HDMI no Linux.
+- [gravar-reuniao](https://github.com/Dozsantoz/gravar-reuniao): gravador de reunião com tela, microfone e som do computador.
+- [rtl8821ce-fix](https://github.com/Dozsantoz/rtl8821ce-fix): diagnóstico e patches do Wi-Fi RTL8821CE.
+- [caixa-preta](https://github.com/Dozsantoz/caixa-preta): telemetria do servidor fora da máquina e alerta no Telegram.
+- [trava-global](https://github.com/Dozsantoz/trava-global): fila global para jobs pesados e limites por serviço.
+- [porteiro](https://github.com/Dozsantoz/porteiro): fila de mensagens com prioridade e entrega garantida, com 24 testes.
+- [claude-telegram](https://github.com/Dozsantoz/claude-telegram): Claude Code pelo Telegram, com áudio.
+- [santossound](https://github.com/Dozsantoz/santossound): player de música self-hosted, Android em Kotlin.
 
-## Com o que eu trabalho
+## Tecnologias
 
-Python, Go, Rust, JavaScript, Kotlin, Delphi (os antigos também), Godot 4 · Linux, Docker, systemd, Postgres, Redis,
-SQLite · WhatsApp e Instagram por API e sem API · Claude, OpenAI e Whisper · Android por adb · Meta e Google Ads.
+Python, Go, Rust, JavaScript, Kotlin, Delphi, GDScript (Godot 4). Linux, Docker, systemd, QEMU/KVM, Postgres, Redis,
+SQLite, Cloudflare, Tailscale. WhatsApp e Instagram com e sem API. Claude, OpenAI, Gemini e Whisper. Android via adb.
+Meta Ads e Google Ads.
