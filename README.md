@@ -97,7 +97,8 @@ uma com o texto certo, ler a tela, usar a câmera. Tudo o que a API oficial não
 
 A infraestrutura que eu mantenho hoje, tudo administrado por mim:
 - **Três servidores de home lab** em casa, rodando dezenas de serviços 24/7: bancos, robôs, render de vídeo, IA.
-- **VPS na Hostinger** e **máquinas virtuais na nuvem da Oracle**, ligadas com o home lab numa rede privada
+- **VPS na Hostinger** e **quatro máquinas virtuais na Oracle Cloud** (robôs leves, monitoramento, sites
+  espelhados e app de cliente), ligadas com o home lab numa rede privada
   (Tailscale), com túnel Cloudflare na frente e monitor externo que avisa no Telegram quando algo cai.
 - **Hospedagem compartilhada** com os sites dos clientes, e-mail e domínio, do DNS ao certificado.
 - **Máquinas virtuais com QEMU/KVM**, inclusive com disco criptografado, pra isolar trabalho pesado do resto.
