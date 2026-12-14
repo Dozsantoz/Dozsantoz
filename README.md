@@ -55,6 +55,16 @@ uma com o texto certo, ler a tela, usar a câmera. Tudo o que a API oficial não
 - Otimização com método: meço antes, mexo numa coisa só, meço depois na mesma carga. Exemplo: troquei o encode de vídeo
   do servidor pra aceleração por hardware e ficou 3,2× mais rápido.
 
+## 🔌 Hardware, drivers e aparelhos
+
+Quando o fabricante não entrega, eu faço.
+- **Driver de vídeo escrito do zero**: meu adaptador USB→HDMI não tinha driver pro meu sistema. Fiz a engenharia
+  reversa do protocolo dele e desenvolvi o driver 100%. Uso todo dia.
+- **O sistema da minha TV**: tela inicial própria, só com o que eu uso, e a TV limpa e rápida, controlada também pelo
+  computador.
+- **Aparelhos Bluetooth por dentro**: no momento estou destrinchando um intercomunicador de moto (chip, firmware e
+  canal de configuração) pra fazer ele fazer o que o app oficial não faz.
+
 ## 🔍 Engenharia reversa e segurança
 
 Gosto de entender como as coisas funcionam por dentro, principalmente quando não tem documentação nenhuma.
