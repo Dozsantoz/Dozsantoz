@@ -27,7 +27,8 @@ eu entrego. Uso o modelo certo pra cada tarefa, com o custo na ponta do lápis.
 - **Modelos por API:** Anthropic (Opus, Sonnet, Haiku), OpenAI, Gemini/Vertex e Cloudflare Workers AI. Faço roteamento
   por custo (o barato faz o volume, o caro decide), cache de prompt e um painel que mostra o gasto de cada serviço.
 - **Voz, imagem e vídeo:** Whisper large-v3 em GPU, voz clonada (ElevenLabs, Fish Audio e um modelo local), geração e
-  edição de imagem (FLUX, Gemini, GPT Image) e pipeline de vídeo inteiro automatizado.
+  edição de imagem (FLUX, Gemini, GPT Image), vídeo com IA no Higgsfield (Kling, Seedance) e no Google Flow (Veo,
+  troca de personagem com Omni) e pipeline de vídeo inteiro automatizado.
 - **Agentes em produção, com ferramentas de verdade:** eles mexem em WhatsApp, Instagram, navegador (pelo protocolo de
   depuração do Chrome), celular (adb), planilha, banco de dados e servidor. MCP rodando local, auditado antes de ligar.
 - **Segurança de agente:** sei fazer jailbreak e prompt injection, então sei onde travar. Agente que fala com cliente
@@ -78,7 +79,7 @@ Junto disso vieram outras peças de venda:
 
 ## Sites e e-commerce
 
-Mais de 15 sites de clientes no ar, de hotel e restaurante a escola de inglês, corretora de seguros, oficina,
+Mais de 180 sites construídos, de hotel e restaurante a escola de inglês, corretora de seguros, oficina,
 certificadora e igreja, além de lojas virtuais. Também faço site sob medida que conversa com o resto da operação:
 formulário que cai direto no WhatsApp, painel do cliente, integração com pagamento.
 
