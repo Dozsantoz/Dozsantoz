@@ -1,62 +1,111 @@
-# Gabriel dos Santos
+# Oi, eu sou o Gabriel 👋
 
-**Forward Deployed Engineer para negócios.** Entro na operação da empresa, entendo onde ela perde tempo ou dinheiro
-e coloco um sistema rodando em produção pra resolver. Não entrego protótipo: entrego o robô, o painel ou a integração
-funcionando 24/7, com monitoramento, e acompanho depois.
+Eu resolvo problema de negócio com sistema. Sento junto com quem toca a empresa, vejo onde o dia está sendo desperdiçado
+(ou onde o dinheiro está escapando) e coloco alguma coisa rodando pra resolver. Não é protótipo bonito pra apresentação:
+é robô vendendo de madrugada, painel que o dono abre no celular, servidor que não cai mais.
 
-Por baixo disso tem engenharia de verdade: backend em Python, filas e sistemas em tempo real, Linux em produção,
-Docker, Postgres, Redis, IA por API (Claude, OpenAI, Whisper) e Godot 4.
+Lá fora chamam isso de **Forward Deployed Engineer**. Eu chamo de fazer funcionar. Pra isso eu mexo em tudo que precisar:
+backend, Linux, celular, banco de dados, engenharia reversa, IA, site. Se o problema está lá, eu vou até lá.
 
 📍 São Paulo, Brasil · 🌐 [dozsantos.com](https://dozsantos.com) · 💼 [LinkedIn](https://www.linkedin.com/in/dozsantos) · 📸 [@odozsantos](https://www.instagram.com/odozsantos) · ✉️ gabriel@dozsantos.com
 
 ---
 
-## Sistemas que construí para negócios
+## 🤖 Vendas no automático
 
-Sem nome de cliente. Cada um está (ou esteve) em produção.
+O que eu mais gosto de construir. Um **vendedor que trabalha sozinho, 24 horas**: ele procura pequenos negócios que ainda
+não têm site, estuda cada um, monta uma prévia do site da própria empresa, chama o dono no WhatsApp com uma abordagem
+pessoal, responde as dúvidas e conduz até o fechamento. Ninguém precisa ficar prospectando o dia inteiro.
 
-| Sistema | O problema do negócio | O que ele faz |
-|---|---|---|
-| **Vendedor autônomo de sites** | Prospectar pequeno negócio sem site toma o dia inteiro de alguém | Acha empresas sem site, monta uma prévia do site delas, aborda no WhatsApp, responde as dúvidas e conduz até o fechamento, 24/7 |
-| **Automação de Direct do Instagram própria** (estilo ManyChat) | Cliente pagava SaaS caro e ainda perdia lead que comentava no post | Comentário com palavra-chave vira DM com botão, fluxo de perguntas, boas-vindas; responde em ~15 s. Painel web com login por cliente |
-| **[Porteiro](https://github.com/Dozsantoz/porteiro)**: fila única de mensagens | Vários robôs mandando pelo mesmo número de WhatsApp = risco de bloqueio e mensagem perdida | Fila com prioridade, ritmo controlado, janela de horário, retry e entrega garantida mesmo com queda |
-| **Recepcionista do número de cobranças** | Cliente respondia o aviso de cobrança e ninguém lia | Vigia o número o tempo todo e avisa o responsável na hora, com a mensagem e o contexto |
-| **Vigia de pagamentos** | Pagamentos de vários negócios caindo na mesma conta do gateway | Recebe o webhook, separa de quem é cada pagamento e avisa só o grupo certo |
-| **Olheiro de tráfego pago** | Dono não sabia o que a agência mudava nas campanhas nem se os leads chegavam | Coleta a conta de anúncios a cada 10 min, registra cada mudança com antes e depois, alerta lead parado. No 1º dia achou leads de formulário que nunca chegavam ao WhatsApp |
-| **Gerador de posts por marca** | Equipe pequena pra produzir conteúdo de muitos clientes | Gera as peças no padrão visual de cada cliente, com verificador automático e aprovação humana antes de publicar |
-| **Vídeos de treinamento automáticos** | Sistema novo sem material de treinamento pros usuários | Grava a tela do sistema por script (Playwright), narra com voz clonada sincronizada à legenda e renderiza em duas máquinas em revezamento |
-| **Painel de custo e saúde de IA** | Medo de estourar limite de API no meio da semana sem saber quem gastou | Um painel com o consumo de todos os serviços, previsão, status dos sites, vencimento de domínio e alerta no Telegram |
+Junto disso vieram outras peças de venda:
+- **Automação de Direct do Instagram própria**, no lugar de um SaaS caro: quem comenta a palavra-chave no post recebe a
+  mensagem com o link em segundos, passa por um fluxo de perguntas e chega quente no atendimento. Tem painel com login
+  pra cada cliente.
+- **Olheiro de tráfego pago**: acompanha a conta de anúncios a cada 10 minutos e registra tudo que a agência muda. No
+  primeiro dia achou leads pagos que nunca chegavam no WhatsApp, porque a campanha tinha mudado pra formulário.
 
-## Problemas difíceis que resolvi
+## 💬 Atendimento e mensagens
 
-- **Servidor caindo seco, sem log.** 12 de 13 boots terminavam sem desligamento. Instrumentei com uma
-  [caixa-preta](https://github.com/Dozsantoz/caixa-preta) que manda telemetria pra fora a cada minuto. Achei duas causas:
-  sobrecarga (load de 4 → 35 em 3 min, 7,8 GB de swap), que isolei com [flock e cgroups](https://github.com/Dozsantoz/trava-global)
-  sem desligar serviço, e calor (CPU a 79–97 °C com a máquina parada). Resultado medido na mesma carga: de 69–87 °C pra 50 °C,
-  zero throttling, e o servidor parou de cair.
-- **WhatsApp parado há 31 h com tudo "conectado".** O Redis por trás da API de WhatsApp reiniciava em loop por um arquivo de
-  persistência cortado numa queda. Diagnóstico pelo log, reparo do AOF em 2 minutos sem perder a fila, e a fila ganhou
-  métrica de idade pra isso nunca mais passar despercebido.
-- **Número "online" que não recebia nada.** As chaves de criptografia da sessão saíram de sincronia e o WhatsApp
-  reentregava o mesmo lote que falhava sempre. Detectei comparando, por número, a última mensagem gravada contra uma cópia
-  independente, e transformei o reparo num comando de um passo.
-- **Lead pago sumindo no caminho.** A campanha trocou pra formulário nativo e esses leads não passavam pelo atendimento
-  automático. O olheiro de tráfego pegou no primeiro dia.
-- **Encode de vídeo lento no servidor.** Medido: VAAPI 3,2× mais rápido que libx264 no mesmo hardware; o pipeline de vídeo
-  e transcrição passou a usar GPU primeiro, com fallback.
+- **[Porteiro](https://github.com/Dozsantoz/porteiro)**: todos os robôs mandam mensagem pela mesma fila, com prioridade e
+  ritmo controlado. Nada de número bloqueado por excesso, nada de mensagem perdida quando algo cai.
+- **Recepcionista do número de cobranças**: o cliente respondia o aviso de cobrança e ninguém lia. Agora o responsável
+  fica sabendo na hora.
+- **Vigia de pagamentos**: pagamentos de vários negócios caíam na mesma conta. Ele separa de quem é cada um e avisa só
+  quem precisa saber.
 
-## Projetos abertos
+## 🌐 Sites e e-commerce
 
-- [**caixa-preta**](https://github.com/Dozsantoz/caixa-preta): telemetria por minuto pra fora da máquina e alerta no Telegram em 2–3 min.
-- [**trava-global**](https://github.com/Dozsantoz/trava-global): fila global com flock, slices systemd e medição antes e depois.
-- [**porteiro**](https://github.com/Dozsantoz/porteiro): fila de saída com prioridade e rate limit, 24 testes.
-- [**claude-telegram**](https://github.com/Dozsantoz/claude-telegram): converse com o Claude Code do seu computador pelo Telegram, com áudio transcrito.
-- [**santossound**](https://github.com/Dozsantoz/santossound): player de música self-hosted, app Android em Kotlin + Navidrome.
+Mais de 15 sites de clientes no ar, de hotel e restaurante a escola de inglês, corretora de seguros, oficina,
+certificadora e igreja, além de lojas virtuais. Também faço site sob medida que conversa com o resto da operação:
+formulário que cai direto no WhatsApp, painel do cliente, integração com pagamento.
 
-## Stack
+## 📱 Celular no controle total
 
-**Produto e negócio:** levantamento na operação, automação de atendimento e vendas, tráfego pago (Meta e Google Ads), funil e relatório.
-**Backend e tempo real:** Python, filas, WebSocket, APIs REST e webhooks, WhatsApp (API oficial e Evolution), Instagram Graph API.
-**Infra:** Linux, systemd e cgroups, Docker, Postgres, Redis, SQLite, Cloudflare Tunnel, monitoramento e alerta.
-**IA:** Claude e OpenAI por API, agentes autônomos, Whisper em GPU, voz clonada.
-**Jogos:** Godot 4 e GDScript.
+Celular, pra mim, é mais uma máquina pra automatizar. Já transformei um Android parado em servidor (Linux rodando
+dentro dele), e controlo celular 100% por comando: abrir app, postar story com adesivo, mandar mensagem no Direct uma a
+uma com o texto certo, ler a tela, usar a câmera. Tudo o que a API oficial não deixa fazer, o celular faz.
+
+## 🐧 Servidores, Linux e otimização
+
+- Mantenho servidor próprio com dezenas de serviços rodando 24/7, e sei deixar ele de pé.
+- **[caixa-preta](https://github.com/Dozsantoz/caixa-preta)** e **[trava-global](https://github.com/Dozsantoz/trava-global)**
+  nasceram de um servidor que caía seco, sem deixar log nenhum (a história está ali embaixo).
+- **Fazer coisa rodar no Linux** que "só roda no Windows": jogos, ferramentas, programas inteiros. E **portar sistema de
+  Windows pra Linux** quando vale a pena.
+- Otimização com método: meço antes, mexo numa coisa só, meço depois na mesma carga. Exemplo: troquei o encode de vídeo
+  do servidor pra aceleração por hardware e ficou 3,2× mais rápido.
+
+## 🔍 Engenharia reversa e segurança
+
+Gosto de entender como as coisas funcionam por dentro, principalmente quando não tem documentação nenhuma.
+- **Engenharia reversa de sistemas**: ler o que o programa manda pela rede, entender o protocolo, achar o que ele guarda
+  e integrar com ele mesmo sem API.
+- **Jogos**: mods, automação e engenharia reversa do cliente. Saber como um bot ou um cheat funciona por dentro é
+  exatamente o que você precisa pra proteger um jogo contra eles.
+- **Segurança ofensiva**: olho pra um sistema do jeito que um invasor olharia, acho a brecha e mostro como fechar.
+
+## 🔄 Modernização de sistemas antigos
+
+Sistema legado não precisa ser jogado fora. Já levei sistema em **Delphi para JavaScript** e depois para **Go e Rust**,
+mantendo a regra de negócio que a empresa usava há anos e ganhando velocidade, manutenção e a chance de rodar em qualquer
+lugar.
+
+## ✨ IA e conteúdo
+
+- **Gerador de posts no padrão de cada marca**, com um verificador automático e aprovação humana antes de publicar.
+- **Vídeos de treinamento que se fazem sozinhos**: o script usa o sistema, grava a tela, narra com voz clonada
+  sincronizada à legenda e renderiza em duas máquinas.
+- **Transcrição em GPU**, cortes de vídeo e um **painel que mostra quanto cada serviço gasta de IA**, com previsão e
+  alerta antes de estourar o limite.
+
+---
+
+## 🧯 Problemas difíceis que já resolvi
+
+**O servidor que caía sem deixar rastro.** De 13 vezes que ligou, 12 terminaram em queda seca. Montei uma caixa-preta
+que manda os sinais vitais pra fora a cada minuto. Na queda seguinte a resposta apareceu: um job pesado levava o load de
+4 pra 35 em 3 minutos. Isolei a carga sem desligar nenhum serviço. A queda seguinte foi com a máquina parada, mas a CPU a
+97 °C: era calor. Troquei a pasta térmica e medi de novo: de 69–87 °C pra 50 °C. Nunca mais caiu.
+
+**WhatsApp parado há 31 horas com tudo dizendo "conectado".** O banco por trás da API reiniciava em loop por causa de um
+arquivo cortado numa queda de energia. Achei pelo log, consertei em 2 minutos sem perder a fila e coloquei um alarme
+pra isso nunca mais passar batido.
+
+**O número que estava online e não recebia nada.** As chaves de criptografia da sessão tinham saído de sincronia.
+Descobri comparando a última mensagem gravada com uma cópia independente, e o conserto virou um comando só.
+
+**Lead pago sumindo no caminho.** A campanha mudou pra formulário e esses contatos não chegavam no atendimento. O olheiro
+pegou no primeiro dia.
+
+## 📦 Projetos abertos
+
+- [**caixa-preta**](https://github.com/Dozsantoz/caixa-preta): sinais vitais do servidor a cada minuto, fora da máquina, e alerta no Telegram em 2 a 3 min.
+- [**trava-global**](https://github.com/Dozsantoz/trava-global): um job pesado por vez, limites por serviço e medição antes e depois.
+- [**porteiro**](https://github.com/Dozsantoz/porteiro): fila de mensagens com prioridade, ritmo e entrega garantida (24 testes).
+- [**claude-telegram**](https://github.com/Dozsantoz/claude-telegram): converse com o Claude Code do seu computador pelo Telegram, inclusive por áudio.
+- [**santossound**](https://github.com/Dozsantoz/santossound): meu próprio "Spotify", app Android em Kotlin com servidor self-hosted.
+
+## 🧰 Com o que eu trabalho
+
+Python, Go, Rust, JavaScript, Kotlin, Delphi (os antigos também), Godot 4 · Linux, Docker, systemd, Postgres, Redis,
+SQLite · WhatsApp e Instagram por API e sem API · Claude, OpenAI e Whisper · Android por adb · Meta e Google Ads.
