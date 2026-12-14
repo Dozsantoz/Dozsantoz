@@ -16,6 +16,38 @@ diferentes. Os que dá pra abrir estão aqui embaixo, e vou abrindo mais conform
 
 ---
 
+## Fluência em IA
+
+Trabalho com IA agêntica todo dia, e não como curiosidade: é assim que eu construo e é o que roda nos sistemas que
+eu entrego. Uso o modelo certo pra cada tarefa, com o custo na ponta do lápis.
+
+- **Agentes de código:** Claude Code é minha ferramenta principal, junto com Codex, Gemini (Antigravity), OpenCode e
+  DeepSeek. Oriento vários agentes em paralelo, com um verificador cético revisando o trabalho dos outros antes de
+  qualquer coisa ir pra produção.
+- **Modelos por API:** Anthropic (Opus, Sonnet, Haiku), OpenAI, Gemini/Vertex e Cloudflare Workers AI. Faço roteamento
+  por custo (o barato faz o volume, o caro decide), cache de prompt e um painel que mostra o gasto de cada serviço.
+- **Voz, imagem e vídeo:** Whisper large-v3 em GPU, voz clonada (ElevenLabs, Fish Audio e um modelo local), geração e
+  edição de imagem (FLUX, Gemini, GPT Image) e pipeline de vídeo inteiro automatizado.
+- **Agentes em produção, com ferramentas de verdade:** eles mexem em WhatsApp, Instagram, navegador (pelo protocolo de
+  depuração do Chrome), celular (adb), planilha, banco de dados e servidor. MCP rodando local, auditado antes de ligar.
+- **Segurança de agente:** sei fazer jailbreak e prompt injection, então sei onde travar. Agente que fala com cliente
+  tem limite de ação, aprovação humana onde o erro custa caro e registro de tudo que fez.
+
+## Arquitetura de software
+
+O que sustenta tudo isso é arquitetura pensada pra não cair e pra dar pra mexer depois.
+
+- **Sistemas orientados a evento:** webhooks, filas com lease, idempotência e deduplicação, retry com backoff e
+  dead letter. Mensagem não se perde quando algo cai no meio do caminho.
+- **Observabilidade desde o começo:** métricas, logs estruturados, telemetria fora da máquina e alerta antes do
+  cliente perceber.
+- **Infra como código e deploy seguro:** serviços e timers no systemd, Docker Compose, túnel Cloudflare na frente,
+  homologação antes de produção e backup do banco antes de qualquer migração.
+- **Dados:** Postgres, Redis e SQLite, cada um onde faz sentido, com isolamento entre serviços e segredo fora do código.
+- **Qualidade:** testes automatizados, CI no GitHub Actions e revisão de código, inclusive feita por agentes.
+- **Modernização:** quebro sistema legado em partes, migro aos poucos e mantenho a regra de negócio funcionando
+  durante a troca (Delphi pra JavaScript, depois Go e Rust).
+
 ## Vendas no automático
 
 O que eu mais gosto de construir. Um **vendedor que trabalha sozinho, 24 horas**: ele procura pequenos negócios que ainda
