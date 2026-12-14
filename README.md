@@ -17,6 +17,12 @@ O que eu mais gosto de construir. Um **vendedor que trabalha sozinho, 24 horas**
 não têm site, estuda cada um, monta uma prévia do site da própria empresa, chama o dono no WhatsApp com uma abordagem
 pessoal, responde as dúvidas e conduz até o fechamento. Ninguém precisa ficar prospectando o dia inteiro.
 
+O detalhe de que mais me orgulho: **eu dei um celular de verdade pro agente.** Em vez de API ou WhatsApp Web, ele usa
+o app do WhatsApp num Android só dele, comandado pela rede. Abre a conversa, digita palavra por palavra, manda texto e
+vídeo, lê as respostas na tela e filtra as não lidas. Alterna entre dois números no mesmo aparelho e se reconecta
+sozinho se o celular mudar de IP. Pro WhatsApp, quem está do outro lado é uma pessoa mexendo no celular, no ritmo de
+uma pessoa. Foi isso que fez a automação parar de ser bloqueada.
+
 Junto disso vieram outras peças de venda:
 - **Automação de Direct do Instagram própria**, no lugar de um SaaS caro: quem comenta a palavra-chave no post recebe a
   mensagem com o link em segundos, passa por um fluxo de perguntas e chega quente no atendimento. Tem painel com login
