@@ -157,6 +157,10 @@ engenharia reversa de um intercomunicador Bluetooth de moto para configurar o qu
 
 ## Jogos multiplayer
 
+Já desenvolvi vários jogos próprios, e passei muito tempo do outro lado também: invadi diversos jogos online, fiz
+engenharia reversa dos clientes e criei hacks e bots para eles. Por isso sei como um jogo é atacado e onde ele precisa
+ser protegido.
+
 Fiz um [servidor autoritativo em Godot 4](https://github.com/Dozsantoz/godot-mmo-aoi) para medir o que acontece quando
 300 jogadores ficam na mesma área. Liguei uma otimização por vez, na mesma cena, com 300 clientes simulados. A versão
 ingênua (JSON, uma mensagem por jogador) ficava em 2 ticks por segundo. Com envio em lote, protocolo binário, área de
@@ -199,17 +203,23 @@ A maioria nasceu porque eu não queria continuar pagando por alguma coisa.
 - Um painel de gasto de IA, feito porque eu não sabia quanto cada serviço consumia. Mostra o consumo, a previsão e
   avisa antes de estourar o limite.
 
-## Como eu aprendo
+## Ferramentas e técnicas que domino
 
-Acompanho de perto quem está na frente em IA aplicada e automação: Ratos de IA, Viktor Kav, Lucas Montano, Deyvin,
-Max Carrau, Rafael Quintanilha e outros. Mas não fico só assistindo. Montei um agente que baixa o vídeo, transcreve,
-tira prints dos momentos importantes, cruza com outras fontes, separa quem está vendendo curso de quem é independente
-e checa as afirmações principais antes de eu decidir o que adotar. O que funciona vira prática no mesmo dia.
+Estou sempre em cima do que sai de novo em IA e coloco em uso. O que já sei usar hoje:
 
-Até agora são mais de 200 vídeos estudados e anotados, 66 estudos mais aprofundados (de ferramentas de IA a modelos de
-negócio) e 33 skills que meus agentes usam no dia a dia. Várias delas nasceram direto desses estudos: pesquisa com
-verificação de fonte, cortes de vídeo, copy no método Ogilvy e Schwartz, relatórios de anúncios, geração de imagem e
-o próprio agente de estudo.
+- **Modelos e agentes de ponta:** Claude (Opus, Sonnet, Fable 5.2, apps instaláveis, Claude Docs, skills e o trabalho
+  com contexto longo), GPT-6.3 Astra, Codex com verificação visual, Gemini e Antigravity, MiniMax com contexto de 1
+  milhão de tokens, e o Muse da Meta, tanto o agente para negócios no Instagram e WhatsApp quanto o modelo por API.
+- **IA local:** modelos rodando na própria máquina, dos pequenos aos MoE como o Qwen 4 35B-A3B, para quando o dado não
+  pode sair de casa ou o custo de API não compensa.
+- **Orquestração:** n8n (fluxos que não gastam IA onde não precisa e agentes rodando em VPS), orquestradores de vários
+  agentes em terminal, fábrica de software com agentes, agentes que trabalham 24 horas, e a diferença entre melhorar o
+  modelo e melhorar o harness em volta dele.
+- **Imagem e vídeo com IA:** Nano Banana, Dreamina, Higgsfield com Remotion para animação, Google Flow, Kling,
+  Seedance, Genjutsu para apresentador virtual, Freebeat para trilha e clipe, motion design com IA e landing pages
+  cinematográficas.
+- **Produto e negócio:** construir e lançar app e SaaS, onboarding e conversão, vender IA para empresa tradicional,
+  máquina de conteúdo para SEO, canais dark e operação de agência.
 
 ---
 
