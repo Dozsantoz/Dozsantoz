@@ -66,6 +66,9 @@ SQLite conforme o caso, testes automatizados e CI no GitHub Actions.
 Também modernizo sistemas antigos. Já migrei um sistema de Delphi para JavaScript e depois para Go e Rust, aos poucos,
 sem parar a regra de negócio que a empresa usava havia anos.
 
+Escolho a linguagem pelo problema. Já trabalhei com Python, Go, Rust, Java, PHP, JavaScript, TypeScript, Kotlin, C e
+Delphi.
+
 ## O que está rodando hoje
 
 Só no servidor principal do home lab são 31 containers, 22 serviços contínuos e 104 rotinas agendadas, fora o que
