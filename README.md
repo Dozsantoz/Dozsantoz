@@ -9,6 +9,10 @@ backend, Linux, celular, banco de dados, engenharia reversa, IA, site. Se o prob
 
 📍 São Paulo, Brasil · 🌐 [dozsantos.com](https://dozsantos.com) · 💼 [LinkedIn](https://www.linkedin.com/in/dozsantos) · 📸 [@odozsantos](https://www.instagram.com/odozsantos) · ✉️ gabriel@dozsantos.com
 
+> **Em números:** mais de **80 repositórios**, a maioria privada (é código de cliente e de produção, não dá pra abrir).
+> Nos últimos 12 meses foram **mais de 3.400 commits**. Só em dezembro, até o dia 14, foram **745 commits em 18 projetos**
+> diferentes. Os públicos estão aqui embaixo, e vou abrindo mais conforme limpo o que é de cliente.
+
 ---
 
 ## 🤖 Vendas no automático
@@ -86,6 +90,12 @@ Sistema legado não precisa ser jogado fora. Já levei sistema em **Delphi para 
 mantendo a regra de negócio que a empresa usava há anos e ganhando velocidade, manutenção e a chance de rodar em qualquer
 lugar.
 
+## 🧠 Manipulação de IA
+
+Passo muito tempo testando o limite dos modelos: **jailbreak, prompt injection** e fazer a IA sair do roteiro.
+Não é por diversão (tá, um pouco é): quem sabe quebrar um agente é quem sabe proteger o seu. Os agentes que eu coloco
+em produção falam com cliente de verdade, então têm trava contra isso desde o primeiro dia.
+
 ## ✨ IA e conteúdo
 
 - **Gerador de posts no padrão de cada marca**, com um verificador automático e aprovação humana antes de publicar.
@@ -93,6 +103,13 @@ lugar.
   sincronizada à legenda e renderiza em duas máquinas.
 - **Transcrição em GPU**, cortes de vídeo e um **painel que mostra quanto cada serviço gasta de IA**, com previsão e
   alerta antes de estourar o limite.
+
+## 🛠️ Ferramentas que fiz pra mim
+
+- **Gravador de reunião**: um botão grava a tela, o meu microfone e o som do computador (a voz de quem está do outro
+  lado), até em monitor ligado por adaptador USB, onde os gravadores comuns não enxergam nada. Depois transcreve e vira ata.
+- **Meu próprio "Spotify"** ([santossound](https://github.com/Dozsantoz/santossound)), **o Claude Code pelo Telegram**
+  ([claude-telegram](https://github.com/Dozsantoz/claude-telegram)) e um painel que mostra quanto cada serviço gasta de IA.
 
 ---
 
