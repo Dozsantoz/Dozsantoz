@@ -55,6 +55,23 @@ Estou sempre em cima do que sai de novo em IA e coloco em uso. O que já sei usa
 - **Produto e negócio:** construir e lançar app e SaaS, onboarding e conversão, vender IA para empresa tradicional,
   máquina de conteúdo para SEO, canais dark e operação de agência.
 
+## Tecnologias
+
+Escolho a ferramenta pelo problema. Já trabalhei com:
+
+- **Linguagens:** Python, JavaScript, TypeScript, Go, Rust, Java, PHP, Kotlin, C, C#, Bash, SQL, Delphi, GDScript.
+- **Web e backend:** Node.js, Next.js, React, Vue, Express, NestJS, FastAPI, Flask, Django, Laravel, WordPress,
+  Tailwind, REST, GraphQL, WebSocket, webhooks.
+- **Mobile e desktop:** Android (Kotlin e Jetpack Compose), React Native, PWA, GTK4, Qt.
+- **Jogos:** Godot 4, Unity, servidores multiplayer próprios.
+- **Bancos e filas:** PostgreSQL, MySQL, SQLite, Redis, MongoDB, Supabase, Firebase, filas próprias e Temporal.
+- **Infra e nuvem:** Linux, Docker, Docker Compose, systemd, Nginx, QEMU/KVM, Oracle Cloud, Google Cloud, Hostinger,
+  Cloudflare (DNS, túneis, Workers), Tailscale, GitHub Actions.
+- **Automação e integrações:** n8n, Playwright, Puppeteer, Chrome DevTools Protocol, adb, Evolution API, WAHA,
+  API oficial do WhatsApp, Instagram Graph API, Meta Ads, Google Ads, GA4, gateways de pagamento e assinatura eletrônica.
+- **IA:** Claude, OpenAI, Gemini, MiniMax, DeepSeek, Whisper, modelos locais, MCP, embeddings e RAG.
+- **Engenharia reversa:** Ghidra, análise de protocolo de rede, DKMS e drivers de kernel.
+
 ## Arquitetura
 
 Os sistemas que eu monto seguem algumas regras. A comunicação é por evento (webhooks e filas com lease), com
@@ -65,9 +82,6 @@ SQLite conforme o caso, testes automatizados e CI no GitHub Actions.
 
 Também modernizo sistemas antigos. Já migrei um sistema de Delphi para JavaScript e depois para Go e Rust, aos poucos,
 sem parar a regra de negócio que a empresa usava havia anos.
-
-Escolho a linguagem pelo problema. Já trabalhei com Python, Go, Rust, Java, PHP, JavaScript, TypeScript, Kotlin, C e
-Delphi.
 
 ## O que está rodando hoje
 
