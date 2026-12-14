@@ -95,7 +95,13 @@ uma com o texto certo, ler a tela, usar a câmera. Tudo o que a API oficial não
 
 ## Servidores, Linux e otimização
 
-- Mantenho servidor próprio com dezenas de serviços rodando 24/7, e sei deixar ele de pé.
+A infraestrutura que eu mantenho hoje, tudo administrado por mim:
+- **Três servidores de home lab** em casa, rodando dezenas de serviços 24/7: bancos, robôs, render de vídeo, IA.
+- **VPS na Hostinger** e **máquinas virtuais na nuvem da Oracle**, ligadas com o home lab numa rede privada
+  (Tailscale), com túnel Cloudflare na frente e monitor externo que avisa no Telegram quando algo cai.
+- **Hospedagem compartilhada** com os sites dos clientes, e-mail e domínio, do DNS ao certificado.
+- **Máquinas virtuais com QEMU/KVM**, inclusive com disco criptografado, pra isolar trabalho pesado do resto.
+- Sei onde cada coisa deve morar: banco e serviço vivo no SSD, mídia e arquivo no HD, backup fora da máquina.
 - **[caixa-preta](https://github.com/Dozsantoz/caixa-preta)** e **[trava-global](https://github.com/Dozsantoz/trava-global)**
   nasceram de um servidor que caía seco, sem deixar log nenhum (a história está ali embaixo).
 - **Fazer coisa rodar no Linux** que "só roda no Windows": jogos, ferramentas, programas inteiros. E **portar sistema de
