@@ -1,4 +1,4 @@
-# Oi, eu sou o Gabriel 👋
+# Oi, eu sou o Gabriel
 
 Eu resolvo problema de negócio com sistema. Sento junto com quem toca a empresa, vejo onde o dia está sendo desperdiçado
 (ou onde o dinheiro está escapando) e coloco alguma coisa rodando pra resolver. Não é protótipo bonito pra apresentação:
@@ -7,15 +7,16 @@ Eu resolvo problema de negócio com sistema. Sento junto com quem toca a empresa
 Lá fora chamam isso de **Forward Deployed Engineer**. Eu chamo de fazer funcionar. Pra isso eu mexo em tudo que precisar:
 backend, Linux, celular, banco de dados, engenharia reversa, IA, site. Se o problema está lá, eu vou até lá.
 
-📍 São Paulo, Brasil · 🌐 [dozsantos.com](https://dozsantos.com) · 💼 [LinkedIn](https://www.linkedin.com/in/dozsantos) · 📸 [@odozsantos](https://www.instagram.com/odozsantos) · ✉️ gabriel@dozsantos.com
+São Paulo, Brasil · [dozsantos.com](https://dozsantos.com) · [LinkedIn](https://www.linkedin.com/in/dozsantos) · [Instagram @odozsantos](https://www.instagram.com/odozsantos) · gabriel@dozsantos.com
 
-> **Em números:** mais de **80 repositórios**, a maioria privada (é código de cliente e de produção, não dá pra abrir).
-> Nos últimos 12 meses foram **mais de 3.400 commits**. Só em dezembro, até o dia 14, foram **745 commits em 18 projetos**
-> diferentes. Os públicos estão aqui embaixo, e vou abrindo mais conforme limpo o que é de cliente.
+Em números: esta conta eu comecei a usar em junho de 2026; antes disso eu trabalhava em outra conta do GitHub. Somando
+as duas, foram **mais de 15 mil commits no último ano**. Aqui são **mais de 80 repositórios**, quase todos privados,
+porque é código de cliente e de sistema em produção. Só em dezembro, até o dia 14, foram 745 commits em 18 projetos
+diferentes. Os que dá pra abrir estão aqui embaixo, e vou abrindo mais conforme separo o que é de cliente.
 
 ---
 
-## 🤖 Vendas no automático
+## Vendas no automático
 
 O que eu mais gosto de construir. Um **vendedor que trabalha sozinho, 24 horas**: ele procura pequenos negócios que ainda
 não têm site, estuda cada um, monta uma prévia do site da própria empresa, chama o dono no WhatsApp com uma abordagem
@@ -34,7 +35,7 @@ Junto disso vieram outras peças de venda:
 - **Olheiro de tráfego pago**: acompanha a conta de anúncios a cada 10 minutos e registra tudo que a agência muda. No
   primeiro dia achou leads pagos que nunca chegavam no WhatsApp, porque a campanha tinha mudado pra formulário.
 
-## 💬 Atendimento e mensagens
+## Atendimento e mensagens
 
 - **[Porteiro](https://github.com/Dozsantoz/porteiro)**: todos os robôs mandam mensagem pela mesma fila, com prioridade e
   ritmo controlado. Nada de número bloqueado por excesso, nada de mensagem perdida quando algo cai.
@@ -43,19 +44,19 @@ Junto disso vieram outras peças de venda:
 - **Vigia de pagamentos**: pagamentos de vários negócios caíam na mesma conta. Ele separa de quem é cada um e avisa só
   quem precisa saber.
 
-## 🌐 Sites e e-commerce
+## Sites e e-commerce
 
 Mais de 15 sites de clientes no ar, de hotel e restaurante a escola de inglês, corretora de seguros, oficina,
 certificadora e igreja, além de lojas virtuais. Também faço site sob medida que conversa com o resto da operação:
 formulário que cai direto no WhatsApp, painel do cliente, integração com pagamento.
 
-## 📱 Celular no controle total
+## Celular no controle total
 
 Celular, pra mim, é mais uma máquina pra automatizar. Já transformei um Android parado em servidor (Linux rodando
 dentro dele), e controlo celular 100% por comando: abrir app, postar story com adesivo, mandar mensagem no Direct uma a
 uma com o texto certo, ler a tela, usar a câmera. Tudo o que a API oficial não deixa fazer, o celular faz.
 
-## 🐧 Servidores, Linux e otimização
+## Servidores, Linux e otimização
 
 - Mantenho servidor próprio com dezenas de serviços rodando 24/7, e sei deixar ele de pé.
 - **[caixa-preta](https://github.com/Dozsantoz/caixa-preta)** e **[trava-global](https://github.com/Dozsantoz/trava-global)**
@@ -65,7 +66,7 @@ uma com o texto certo, ler a tela, usar a câmera. Tudo o que a API oficial não
 - Otimização com método: meço antes, mexo numa coisa só, meço depois na mesma carga. Exemplo: troquei o encode de vídeo
   do servidor pra aceleração por hardware e ficou 3,2× mais rápido.
 
-## 🔌 Hardware, drivers e aparelhos
+## Hardware, drivers e aparelhos
 
 Quando o fabricante não entrega, eu faço.
 - **[Driver de vídeo aberto na marra](https://github.com/Dozsantoz/sm768-linux)**: meu adaptador USB→HDMI rodava a 120 Hz
@@ -77,7 +78,7 @@ Quando o fabricante não entrega, eu faço.
 - **Aparelhos Bluetooth por dentro**: no momento estou destrinchando um intercomunicador de moto (chip, firmware e
   canal de configuração) pra fazer ele fazer o que o app oficial não faz.
 
-## 🔍 Engenharia reversa e segurança
+## Engenharia reversa e segurança
 
 Gosto de entender como as coisas funcionam por dentro, principalmente quando não tem documentação nenhuma.
 - **Engenharia reversa de sistemas**: ler o que o programa manda pela rede, entender o protocolo, achar o que ele guarda
@@ -86,19 +87,19 @@ Gosto de entender como as coisas funcionam por dentro, principalmente quando nã
   exatamente o que você precisa pra proteger um jogo contra eles.
 - **Segurança ofensiva**: olho pra um sistema do jeito que um invasor olharia, acho a brecha e mostro como fechar.
 
-## 🔄 Modernização de sistemas antigos
+## Modernização de sistemas antigos
 
 Sistema legado não precisa ser jogado fora. Já levei sistema em **Delphi para JavaScript** e depois para **Go e Rust**,
 mantendo a regra de negócio que a empresa usava há anos e ganhando velocidade, manutenção e a chance de rodar em qualquer
 lugar.
 
-## 🧠 Manipulação de IA
+## Manipulação de IA
 
 Passo muito tempo testando o limite dos modelos: **jailbreak, prompt injection** e fazer a IA sair do roteiro.
 Não é por diversão (tá, um pouco é): quem sabe quebrar um agente é quem sabe proteger o seu. Os agentes que eu coloco
 em produção falam com cliente de verdade, então têm trava contra isso desde o primeiro dia.
 
-## ✨ IA e conteúdo
+## IA e conteúdo
 
 - **Gerador de posts no padrão de cada marca**, com um verificador automático e aprovação humana antes de publicar.
 - **Vídeos de treinamento que se fazem sozinhos**: o script usa o sistema, grava a tela, narra com voz clonada
@@ -106,7 +107,7 @@ em produção falam com cliente de verdade, então têm trava contra isso desde 
 - **Transcrição em GPU**, cortes de vídeo e um **painel que mostra quanto cada serviço gasta de IA**, com previsão e
   alerta antes de estourar o limite.
 
-## 🛠️ Ferramentas que fiz pra mim
+## Ferramentas que fiz pra mim
 
 - **Gravador de reunião**: um botão grava a tela, o meu microfone e o som do computador (a voz de quem está do outro
   lado), até em monitor ligado por adaptador USB, onde os gravadores comuns não enxergam nada. Depois transcreve e vira ata.
@@ -115,7 +116,7 @@ em produção falam com cliente de verdade, então têm trava contra isso desde 
 
 ---
 
-## 🧯 Problemas difíceis que já resolvi
+## Problemas difíceis que já resolvi
 
 **O servidor que caía sem deixar rastro.** De 13 vezes que ligou, 12 terminaram em queda seca. Montei uma caixa-preta
 que manda os sinais vitais pra fora a cada minuto. Na queda seguinte a resposta apareceu: um job pesado levava o load de
@@ -132,15 +133,16 @@ Descobri comparando a última mensagem gravada com uma cópia independente, e o 
 **Lead pago sumindo no caminho.** A campanha mudou pra formulário e esses contatos não chegavam no atendimento. O olheiro
 pegou no primeiro dia.
 
-## 📦 Projetos abertos
+## Projetos abertos
 
+- [**sm768-linux**](https://github.com/Dozsantoz/sm768-linux): adaptador USB→HDMI liso no Linux, com engenharia reversa do driver fechado do fabricante.
 - [**caixa-preta**](https://github.com/Dozsantoz/caixa-preta): sinais vitais do servidor a cada minuto, fora da máquina, e alerta no Telegram em 2 a 3 min.
 - [**trava-global**](https://github.com/Dozsantoz/trava-global): um job pesado por vez, limites por serviço e medição antes e depois.
 - [**porteiro**](https://github.com/Dozsantoz/porteiro): fila de mensagens com prioridade, ritmo e entrega garantida (24 testes).
 - [**claude-telegram**](https://github.com/Dozsantoz/claude-telegram): converse com o Claude Code do seu computador pelo Telegram, inclusive por áudio.
 - [**santossound**](https://github.com/Dozsantoz/santossound): meu próprio "Spotify", app Android em Kotlin com servidor self-hosted.
 
-## 🧰 Com o que eu trabalho
+## Com o que eu trabalho
 
 Python, Go, Rust, JavaScript, Kotlin, Delphi (os antigos também), Godot 4 · Linux, Docker, systemd, Postgres, Redis,
 SQLite · WhatsApp e Instagram por API e sem API · Claude, OpenAI e Whisper · Android por adb · Meta e Google Ads.
